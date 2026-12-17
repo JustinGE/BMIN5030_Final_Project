@@ -8,8 +8,8 @@ age group, sex, and BMI.
 
 ## Report
 
-- [Quarto source](final_project.qmd)
-- [Rendered HTML report](final_project.html) — download and open in a browser.
+- [Quarto source](BMIN%205030%20Final%20Project.qmd)
+- [Rendered HTML report](BMIN%205030%20Final%20Project.html) — download and open in a browser.
 
 ## Analysis and findings
 
@@ -38,9 +38,12 @@ with missing predictors may affect how broadly the findings apply.
 
 1. Install R, Quarto, and the R packages `dplyr`, `ggplot2`, `haven`, `knitr`,
    `rsample`, `scales`, `tibble`, `tidyr`, `xgboost`, and `yardstick`.
-2. Download and extract the [CDC 2025 BRFSS public-use data](https://www.cdc.gov/brfss/annual_data/annual_2025.html).
-   Place `LLCP2025.XPT` beside `final_project.qmd`.
+2. Download and extract the [CDC 2025 BRFSS public-use data](https://www.cdc.gov/brfss/annual_data/annual_2025.html). Update the data path in the Quarto file to match the location and exact filename of your extracted data.
 3. From the repository root, run:
+
+   ```bash
+   quarto render "BMIN 5030 Final Project.qmd"
+   ```
 
    ```bash
    quarto render final_project.qmd
