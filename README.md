@@ -1,19 +1,47 @@
-# BMIN5030 Final Project
+# BMIN 5030 Final Project — Classifying Self-Reported Diabetes in BRFSS 2025
 
-This repository contains templates for the final written report and GitHub repository. Follow the instructions below to clone this repository, and then turn in your final project's code via a pull request to this repository.
+**Qijia Ge · University of Pennsylvania**
 
-1. To start, **fork** this BMIN503_Final_Project repository.
-1. **Clone** the forked repository to your computer.
-1. Modify the files provided, add your own, and **commit** changes to complete your final project.
-1. **Push**/sync the changes up to your GitHub account.
-1. Create a **pull request** on this, the original BMIN503_Final_Project, repository to turn in your final project.
+This project asks whether lifestyle, socioeconomic, and healthcare-access
+variables improve classification of self-reported diagnosed diabetes beyond
+age group, sex, and BMI.
 
+## Report
 
-Follow the instructions [here][forking] if you are unsure what the above steps mean.
+- [Quarto source](final_project.qmd)
+- [Rendered HTML report](final_project.html) — download and open in a browser.
 
-DUE DATE FOR FINAL VERSION: 12/18/25 11:59PM EST. This is a hard deadline. Turn in whatever you have by this date.
+## Analysis and findings
 
+Using 223,526 respondents with complete predictor data from the 2025
+Behavioral Risk Factor Surveillance System (BRFSS), I compared baseline
+logistic regression, expanded logistic regression, and XGBoost using
+five-fold cross-validation and a held-out test set.
 
-<!-- Links -->
-[forking]: https://guides.github.com/activities/forking/
+| Model | Held-out PR AUC |
+|---|---:|
+| Baseline logistic regression | 0.2999 |
+| Expanded logistic regression | 0.3676 |
+| XGBoost | 0.3789 |
 
+The largest gain came from adding predictors to logistic regression.
+Applying BRFSS sampling weights during evaluation preserved the model
+ranking across PR AUC, ROC AUC, and Brier score. In an exploratory comparison,
+using weights during training yielded slightly worse weighted test scores
+for expanded logistic regression and XGBoost under the settings examined.
+
+The outcome is a self-reported existing diagnosis from a cross-sectional
+survey. Results describe the complete-case sample, and excluding respondents
+with missing predictors may affect how broadly the findings apply.
+
+## Reproduce the report
+
+1. Install R, Quarto, and the R packages `dplyr`, `ggplot2`, `haven`, `knitr`,
+   `rsample`, `scales`, `tibble`, `tidyr`, `xgboost`, and `yardstick`.
+2. Download and extract the [CDC 2025 BRFSS public-use data](https://www.cdc.gov/brfss/annual_data/annual_2025.html).
+   Place `LLCP2025.XPT` beside `final_project.qmd`.
+3. From the repository root, run:
+
+   ```bash
+   quarto render final_project.qmd
+   ```
