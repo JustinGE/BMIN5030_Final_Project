@@ -8,8 +8,10 @@ This project investigates whether lifestyle, socioeconomic, and healthcare-acces
 
 ## Final Report
 
-- [Quarto source](BMIN-5030-Final-Project-final.qmd)
+- [Quarto source](BMIN-5030-Final-Project-final.qmd) — complete analysis, R code, and documentation.
 - [Rendered HTML report](BMIN-5030-Final-Project-final.html) — download and open in a browser.
+- [Stylesheet](styles.css) — custom CSS for report formatting.
+- [Images](images/) — supporting visual assets used in the report.
 
 ## Methods
 
@@ -33,8 +35,9 @@ Adding predictors contributed more to classification performance than increasing
 
 ## Reproducing the Analysis
 
-1. Install R and Quarto.
-2. Install the required R packages:
+1. Clone this repository or download it as a ZIP file to preserve the original directory structure.
+2. Install R and Quarto.
+3. Install the required R packages:
 
    ```r
    install.packages(c(
@@ -44,9 +47,10 @@ Adding predictors contributed more to classification performance than increasing
    ))
    ```
 
-3. Download the dataset from the [CDC 2025 BRFSS data page](https://www.cdc.gov/brfss/annual_data/annual_2025.html).
-4. Extract `LLCP2025.XPT` into the project directory.
-5. Render the QMD file in RStudio or run:
+4. Download the dataset from the [CDC 2025 BRFSS data page](https://www.cdc.gov/brfss/annual_data/annual_2025.html).
+5. Extract `LLCP2025.XPT` into the project directory.
+6. Ensure that `styles.css` and the `images/` directory remain in their original locations relative to the QMD file before rendering.
+7. Render the QMD file in RStudio or run:
 
    ```bash
    quarto render BMIN-5030-Final-Project-final.qmd
