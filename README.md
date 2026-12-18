@@ -1,49 +1,57 @@
 # BMIN 5030 Final Project — Classifying Self-Reported Diabetes in BRFSS 2025
 
-**Qijia Ge · University of Pennsylvania**
+**Qijia Ge | University of Pennsylvania | Fall 2026**
 
-This project asks whether lifestyle, socioeconomic, and healthcare-access
-variables improve classification of self-reported diagnosed diabetes beyond
-age group, sex, and BMI.
+## Project Overview
 
-## Report
+This project investigates whether lifestyle, socioeconomic, and healthcare-access characteristics improve classification of self-reported diagnosed diabetes beyond age, sex, and BMI using the 2025 BRFSS dataset.
 
-- [Quarto source](BMIN%205030%20Final%20Project.qmd)
-- [Rendered HTML report](BMIN%205030%20Final%20Project.html) — download and open in a browser.
+## Final Report
 
-## Analysis and findings
+- [Quarto source](BMIN-5030-Final-Project-final.qmd)
+- [Rendered HTML report](BMIN-5030-Final-Project-final.html) — download and open in a browser.
 
-Using 223,526 respondents with complete predictor data from the 2025
-Behavioral Risk Factor Surveillance System (BRFSS), I compared baseline
-logistic regression, expanded logistic regression, and XGBoost using
-five-fold cross-validation and a held-out test set.
+## Methods
 
-| Model | Held-out PR AUC |
-|---|---:|
-| Baseline logistic regression | 0.2999 |
-| Expanded logistic regression | 0.3676 |
-| XGBoost | 0.3789 |
+Using 223,526 respondents with complete predictor information, we compared:
 
-The largest gain came from adding predictors to logistic regression.
-Applying BRFSS sampling weights during evaluation preserved the model
-ranking across PR AUC, ROC AUC, and Brier score. In an exploratory comparison,
-using weights during training yielded slightly worse weighted test scores
-for expanded logistic regression and XGBoost under the settings examined.
+- Baseline logistic regression
+- Expanded logistic regression
+- XGBoost
 
-The outcome is a self-reported existing diagnosis from a cross-sectional
-survey. Results describe the complete-case sample, and excluding respondents
-with missing predictors may affect how broadly the findings apply.
+The analysis included data preprocessing, stratified five-fold cross-validation, hyperparameter tuning, held-out test evaluation, permutation feature importance, survey-weighted sensitivity analyses, and learning curves.
 
-## Reproduce the report
+## Key Results
 
-1. Install R, Quarto, and the R packages `dplyr`, `ggplot2`, `haven`, `knitr`,
-   `rsample`, `scales`, `tibble`, `tidyr`, `xgboost`, and `yardstick`.
-2. Download `LLCP2025XPT.zip` from the [CDC 2025 BRFSS data page](https://www.cdc.gov/brfss/annual_data/annual_2025.html).
-   Extract the archive and place `LLCP2025.XPT` in the same folder as
-   `BMIN 5030 Final Project.qmd`. If the extracted filename has a trailing
-   space after `.XPT`, remove it.
-3. From the repository root, run:
+| Model | ROC AUC | PR AUC | Brier Score |
+|---|---:|---:|---:|
+| Baseline logistic regression | 0.7399 | 0.2999 | 0.1144 |
+| Expanded logistic regression | 0.7896 | 0.3676 | 0.1079 |
+| XGBoost | 0.7950 | 0.3789 | 0.1067 |
+
+Adding predictors contributed more to classification performance than increasing model complexity. Survey-weighted evaluation preserved the model rankings. Learning curve analysis showed that XGBoost achieved a mean PR AUC of 0.3780 using only 50% of the original training data, compared with 0.3789 using the full training dataset.
+
+## Reproducing the Analysis
+
+1. Install R and Quarto.
+2. Install the required R packages:
+
+   ```r
+   install.packages(c(
+     "dplyr", "ggplot2", "haven", "knitr",
+     "rsample", "scales", "tibble", "tidyr",
+     "xgboost", "yardstick"
+   ))
+   ```
+
+3. Download the dataset from the [CDC 2025 BRFSS data page](https://www.cdc.gov/brfss/annual_data/annual_2025.html).
+4. Extract `LLCP2025.XPT` into the project directory.
+5. Render the QMD file in RStudio or run:
 
    ```bash
-   quarto render "BMIN 5030 Final Project.qmd"
+   quarto render BMIN-5030-Final-Project-final.qmd
    ```
+
+## Limitations
+
+BRFSS is a cross-sectional survey. The models classify existing self-reported diagnosed diabetes and do not forecast future diabetes onset. Complete-case exclusions and self-reported responses may also limit generalizability.
